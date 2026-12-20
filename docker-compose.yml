@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: routemind-postgres
+    network_mode: host
+    command: ["postgres", "-p", "5462"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-routemind}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-routemind_dev_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-routemind}
+    volumes:
+      - routemind_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5462 -U ${POSTGRES_USER:-routemind}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: routemind-redis
+    network_mode: host
+    command: ["redis-server", "--port", "6462"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "6462", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  routemind_pgdata:
