@@ -48,3 +48,7 @@ cd ../frontend && npm install && npm run dev
 - No authentication/authorization layer (local demo scope).
 - Uses Haversine + average urban speed matrix; `osrm_url` in `config.py` is not wired to an external OSRM server.
 - MapLibre renders stop markers; route leg polylines are displayed in the route sequence cards rather than drawn as map layers.
+
+## License
+
+Copyright 2026 Jimit Chavda. Licensed under the [Apache License, Version 2.0](LICENSE).
