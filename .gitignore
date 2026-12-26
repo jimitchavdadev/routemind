@@ -7,3 +7,6 @@ dist/
 .env
 *.log
 .DS_Store
+
+test-results/
+frontend/test-results/
